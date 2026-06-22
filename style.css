@@ -1,0 +1,271 @@
+:root{
+    --laranja:#FF8C1A;
+    --azul:#4D97FF;
+    --azulEscuro:#3373CC;
+    --branco:#FFFFFF;
+    --cinza:#575E75;
+    --fundo:#F4F4F4;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Helvetica Neue, Helvetica, Arial, sans-serif;
+}
+
+body{
+    background:var(--fundo);
+}
+
+/* HEADER */
+
+header{
+    background:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.logo{
+    height:60px;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--azul);
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:var(--azulEscuro);
+}
+
+/* HERO */
+
+.hero{
+    background:
+    linear-gradient(
+        rgba(77,151,255,.9),
+        rgba(51,115,204,.9)
+    );
+
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    font-size:22px;
+}
+
+/* PRINCIPAL */
+
+.principal{
+    width:90%;
+    margin:auto;
+    padding:70px 0;
+}
+
+.principal h2{
+    text-align:center;
+    color:var(--laranja);
+    margin-bottom:40px;
+}
+
+.card-principal{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.card-principal img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.principal-info{
+    padding:50px;
+}
+
+.principal-info h3{
+    color:var(--azulEscuro);
+    margin-bottom:20px;
+}
+
+.principal-info p{
+    margin-bottom:30px;
+}
+
+.principal-info a{
+    background:var(--laranja);
+    color:white;
+    text-decoration:none;
+    padding:15px 30px;
+    border-radius:10px;
+}
+
+/* JOGOS */
+
+.jogos{
+    width:90%;
+    margin:auto;
+    padding-bottom:80px;
+}
+
+.jogos h2{
+    text-align:center;
+    color:var(--laranja);
+    margin-bottom:40px;
+}
+
+.grid-jogos{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.info{
+    padding:20px;
+}
+
+.info h3{
+    color:var(--azulEscuro);
+    margin-bottom:15px;
+}
+
+.info a{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    background:var(--azul);
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#575E75;
+    color:white;
+}
+
+.footer-container{
+    width:90%;
+    margin:auto;
+    padding:60px 0;
+
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:50px;
+}
+
+.footer-logo{
+    width:180px;
+}
+
+footer a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    margin:10px 0;
+}
+
+.copy{
+    background:#41465b;
+    text-align:center;
+    padding:20px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:900px){
+
+    .card-principal{
+        grid-template-columns:1fr;
+    }
+
+    .principal-info{
+        padding:30px;
+    }
+
+}
+
+@media(max-width:700px){
+
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .logo{
+        width:220px;
+        height:auto;
+    }
+
+    .grid-jogos{
+        grid-template-columns:1fr;
+    }
+
+}
